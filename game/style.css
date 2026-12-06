@@ -1,0 +1,50 @@
+/* style.css — 守灯人的小屋：只负责把 1280x800 的画布摆在页面正中。
+   游戏画面本身全在 Canvas 里画，这里不放任何游戏逻辑。 */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #171226;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+#stage {
+  width: min(1280px, 100vw);
+  line-height: 0;
+  /* 画布四周一圈柔和的暗角，让它在深色页面背景里有个边界。 */
+  box-shadow: 0 0 0 1px rgba(232, 183, 60, 0.25), 0 18px 60px rgba(0, 0, 0, 0.55);
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #2b2350;
+  cursor: default;
+}
+
+#fallback {
+  display: none;
+  line-height: 1.6;
+  color: #fdf6e3;
+  text-align: center;
+  font-size: 15px;
+}
+
+/* 没有 JS 时，canvas 是空的，这行字就是唯一的提示。 */
+#game:empty + #fallback {
+  display: block;
+}
